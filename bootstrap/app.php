@@ -21,6 +21,10 @@ return Application::configure(basePath: dirname(__DIR__))
             fn(Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
         $exceptions->render(function (\Illuminate\Auth\AuthenticationException $e, Request $request) {
+            if ($request->is('/')) {
+                return redirect()->route('login');
+            }
+
             return redirect()->route('login')->withErrors([
                 'email' => 'Akses ditolak! Silakan login terlebih dahulu.'
             ]);
